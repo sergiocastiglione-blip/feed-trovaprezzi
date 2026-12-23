@@ -28,7 +28,7 @@ USA_PREZZO_RIFERIMENTO = False
 # Nome diverso da quello del sito, solo nel feed, per SKU. Prova del 23/12/2026 su
 # suggerimento di Trovaprezzi: l'anno nel nome aiuta ad associare l'offerta alla scheda.
 NOMI_FEED = {
-    "KASP-PLUS5DVC1Y": "Kaspersky Plus 2026 – 5 Dispositivi – 1 Anno – VPN Illimitata – Win/Mac/Android/iOS – ESD",
+    "KASP-PLUS5DVC1Y": "Kaspersky Plus 2027 – 5 Dispositivi – 1 Anno – VPN Illimitata – Win/Mac/Android/iOS – ESD",
 }
 
 QUERY = """
