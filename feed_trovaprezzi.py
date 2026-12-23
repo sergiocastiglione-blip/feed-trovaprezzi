@@ -25,6 +25,11 @@ API_VERSION = "2026-07"
 # Il "prezzo confronta" di Shopify NON è il prezzo minimo degli ultimi 30 giorni richiesto
 # dalla Direttiva Omnibus: lasciarlo a False salvo decisione esplicita.
 USA_PREZZO_RIFERIMENTO = False
+# Nome diverso da quello del sito, solo nel feed, per SKU. Prova del 23/12/2026 su
+# suggerimento di Trovaprezzi: l'anno nel nome aiuta ad associare l'offerta alla scheda.
+NOMI_FEED = {
+    "KASP-PLUS5DVC1Y": "Kaspersky Plus 2026 – 5 Dispositivi – 1 Anno – VPN Illimitata – Win/Mac/Android/iOS – ESD",
+}
 
 QUERY = """
 query($cursor: String) {
@@ -109,6 +114,7 @@ def righe(prodotti):
         multi = len(varianti) > 1
         for v in varianti:
             nome = p["title"] + (f" - {v['title']}" if multi else "")
+            nome = NOMI_FEED.get(v["sku"], nome)
             if not v["sku"]:
                 saltati.append((nome, "SKU mancante"))
                 continue
